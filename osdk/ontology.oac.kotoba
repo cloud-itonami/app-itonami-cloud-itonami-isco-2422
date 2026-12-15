@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2422
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.policyadministrationisco2422.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2422")
+  (:iri-base "https://itonami.cloud/ns/policy-administration-isco-2422#")
+
+  (class :policy-administration-isco-2422/PolicyDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:policy-administration-isco-2422/DomainGovernedArtifact])
+    (:primary-key :policy-administration-isco-2422/documentId)
+    (:required [:policy-administration-isco-2422/documentId :policy-administration-isco-2422/title :policy-administration-isco-2422/version :policy-administration-isco-2422/status :policy-administration-isco-2422/confidentialityLevel :policy-administration-isco-2422/lastModifiedAt :policy-administration-isco-2422/wordCount :policy-administration-isco-2422/retrievalId])
+    (:invariant "A GovernorGate with riskLevel 'safety-critical' must have requiresHumanReview set to true and cannot be auto-approved.")
+    (:meaning "governor-gate"))
+
+  (class :policy-administration-isco-2422/FilingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:policy-administration-isco-2422/DomainGovernedArtifact])
+    (:primary-key :policy-administration-isco-2422/filingId)
+    (:required [:policy-administration-isco-2422/filingId :policy-administration-isco-2422/archiveLocation :policy-administration-isco-2422/robotId :policy-administration-isco-2422/scanQualityScore :policy-administration-isco-2422/filingTimestamp :policy-administration-isco-2422/verified :policy-administration-isco-2422/documentId])
+    (:invariant "A DisclosureRecord with immutable set to true must never be modified or deleted after creation.")
+    (:meaning "audit-ledger"))
+
+  (class :policy-administration-isco-2422/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:policy-administration-isco-2422/DomainGovernedArtifact])
+    (:primary-key :policy-administration-isco-2422/gateId)
+    (:required [:policy-administration-isco-2422/gateId :policy-administration-isco-2422/decision :policy-administration-isco-2422/riskLevel :policy-administration-isco-2422/rationale :policy-administration-isco-2422/evaluatedAt :policy-administration-isco-2422/requiresHumanReview :policy-administration-isco-2422/actorId])
+    (:invariant "A FilingRecord with verified set to false must have scanQualityScore below 0.85 before independent verification is required.")
+    (:meaning "robotics-process"))
+
+  (class :policy-administration-isco-2422/PracticeActor
+    (:extends [:kotoba/Resource])
+    (:implements [:policy-administration-isco-2422/DomainGovernedArtifact])
+    (:primary-key :policy-administration-isco-2422/actorId)
+    (:required [:policy-administration-isco-2422/actorId :policy-administration-isco-2422/displayName :policy-administration-isco-2422/role :policy-administration-isco-2422/activeProposals :policy-administration-isco-2422/lastActiveAt :policy-administration-isco-2422/isAuthorized])
+    (:invariant "A PracticeActor with isAuthorized set to false must have zero activeProposals.")
+    (:meaning "identity"))
+
+  (class :policy-administration-isco-2422/ArchiveRetrieval
+    (:extends [:kotoba/Resource])
+    (:implements [:policy-administration-isco-2422/DomainGovernedArtifact])
+    (:primary-key :policy-administration-isco-2422/retrievalId)
+    (:required [:policy-administration-isco-2422/retrievalId :policy-administration-isco-2422/targetArchive :policy-administration-isco-2422/retrievedDocumentIds :policy-administration-isco-2422/retrievalDurationMs :policy-administration-isco-2422/robotId :policy-administration-isco-2422/completedAt])
+    (:invariant "A PolicyDocument with status 'published' must have a corresponding DisclosureRecord of type 'regulatory' or 'voluntary'.")
+    (:meaning "policy-administration"))
+
+  (class :policy-administration-isco-2422/DisclosureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:policy-administration-isco-2422/DomainGovernedArtifact])
+    (:primary-key :policy-administration-isco-2422/disclosureId)
+    (:required [:policy-administration-isco-2422/disclosureId :policy-administration-isco-2422/disclosedBy :policy-administration-isco-2422/disclosureType :policy-administration-isco-2422/occurredAt :policy-administration-isco-2422/immutable :policy-administration-isco-2422/documentId :policy-administration-isco-2422/gateId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit entry recording a disclosure event tied to a policy document."))
+
+  (relation :policy-administration-isco-2422/documentFiling
+    (:from :policy-administration-isco-2422/PolicyDocument)
+    (:to :policy-administration-isco-2422/FilingRecord)
+    (:foreign-key :policy-administration-isco-2422/documentId))
+
+  (relation :policy-administration-isco-2422/actorProposal
+    (:from :policy-administration-isco-2422/PracticeActor)
+    (:to :policy-administration-isco-2422/GovernorGate)
+    (:foreign-key :policy-administration-isco-2422/actorId))
+
+  (relation :policy-administration-isco-2422/documentDisclosure
+    (:from :policy-administration-isco-2422/PolicyDocument)
+    (:to :policy-administration-isco-2422/DisclosureRecord)
+    (:foreign-key :policy-administration-isco-2422/documentId))
+
+  (relation :policy-administration-isco-2422/retrievalDocument
+    (:from :policy-administration-isco-2422/ArchiveRetrieval)
+    (:to :policy-administration-isco-2422/PolicyDocument)
+    (:foreign-key :policy-administration-isco-2422/retrievalId))
+
+  (relation :policy-administration-isco-2422/gateDisclosure
+    (:from :policy-administration-isco-2422/GovernorGate)
+    (:to :policy-administration-isco-2422/DisclosureRecord)
+    (:foreign-key :policy-administration-isco-2422/gateId))
+
+  (action :policy-administration-isco-2422/file-policy-document
+    (:target :policy-administration-isco-2422/FilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new filing record for a policy document, dispatched to the document-handling robot for physical archive placement."))
+
+  (action :policy-administration-isco-2422/propose-governor-review
+    (:target :policy-administration-isco-2422/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed action to the Policy Administration Governor for risk evaluation and approval gating."))
+
+  (action :policy-administration-isco-2422/retrieve-archive-document
+    (:target :policy-administration-isco-2422/ArchiveRetrieval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a robot-performed archive retrieval to locate and extract a stored policy document."))
+
+  (action :policy-administration-isco-2422/record-disclosure-event
+    (:target :policy-administration-isco-2422/DisclosureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the disclosure ledger for a policy document."))
+
+  (action :policy-administration-isco-2422/authorize-practice-actor
+    (:target :policy-administration-isco-2422/PracticeActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grants or revokes authorization credentials for a practice actor to propose actions."))
+
+)
