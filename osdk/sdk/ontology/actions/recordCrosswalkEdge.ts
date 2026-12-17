@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace proposeGovernorReview {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,8 +29,8 @@ export namespace proposeGovernorReview {
       nullable: false;
       type: 'timestamp';
     };
-    decision: {
-      displayName: 'Decision';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,20 +41,8 @@ export namespace proposeGovernorReview {
       nullable: false;
       type: 'boolean';
     };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,20 +53,32 @@ export namespace proposeGovernorReview {
       nullable: false;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresHumanReview: {
-      displayName: 'RequiresHumanReview';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    riskLevel: {
-      displayName: 'RiskLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace proposeGovernorReview {
   };
 
   /**
-   * Submits a proposed action to the Policy Administration Governor for risk evaluation and approval gating.
+   * Record a verified crosswalk edge from ISCO-2422.
    */
   export interface Params {
-    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decision: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresHumanReview?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace proposeGovernorReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a proposed action to the Policy Administration Governor for risk evaluation and approval gating.
+     * Record a verified crosswalk edge from ISCO-2422.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: proposeGovernorReview.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<proposeGovernorReview.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submits a proposed action to the Policy Administration Governor for risk evaluation and approval gating.
+ * Record a verified crosswalk edge from ISCO-2422.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [actorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} decision
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} rationale
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHumanReview]
- * @param {ActionParam.PrimitiveType<"string">} riskLevel
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface proposeGovernorReview extends ActionDefinition<proposeGovernorReview.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'proposeGovernorReview';
-    description: 'Submits a proposed action to the Policy Administration Governor for risk evaluation and approval gating.';
-    displayName: 'Propose Governor Review';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-2422.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      GovernorGate: {
+      Isco2422CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: proposeGovernorReview.ParamsDefinition;
-    rid: 'ri.action.propose-governor-review';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'propose-governor-review';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: proposeGovernorReview.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'proposeGovernorReview';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'propose-governor-review';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const proposeGovernorReview: proposeGovernorReview = {
-  apiName: 'proposeGovernorReview',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'propose-governor-review',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

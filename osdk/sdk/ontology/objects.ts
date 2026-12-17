@@ -1,6 +1,6 @@
-export { ArchiveRetrieval } from './objects/ArchiveRetrieval.js';
-export { DisclosureRecord } from './objects/DisclosureRecord.js';
-export { FilingRecord } from './objects/FilingRecord.js';
-export { GovernorGate } from './objects/GovernorGate.js';
-export { PolicyDocument } from './objects/PolicyDocument.js';
-export { PracticeActor } from './objects/PracticeActor.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2422ConceptNode } from './objects/Isco2422ConceptNode.js';
+export { Isco2422CrosswalkEdge } from './objects/Isco2422CrosswalkEdge.js';
+export { Isco2422Receipt } from './objects/Isco2422Receipt.js';
+export { Isco2422SchemeEntry } from './objects/Isco2422SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
