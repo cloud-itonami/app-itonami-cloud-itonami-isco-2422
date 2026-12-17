@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PolicyDocument } from './PolicyDocument.js';
+import type { Isco2422ConceptNode } from './Isco2422ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ArchiveRetrieval {
+export namespace Isco2422CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'retrievalDurationMs'
-    | 'retrievalId'
-    | 'retrievedDocumentIds'
-    | 'robotId'
-    | 'targetArchive'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly retrievedDocuments: PolicyDocument.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2422ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ArchiveRetrieval {
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalDurationMs'
+     *   display name: 'MappingRelation'
      */
-    readonly retrievalDurationMs: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retrievalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedDocumentIds'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retrievedDocumentIds: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetArchive'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly targetArchive: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ArchiveRetrieval {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ArchiveRetrieval, ArchiveRetrieval.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2422CrosswalkEdge, Isco2422CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArchiveRetrieval.Props = keyof ArchiveRetrieval.Props,
-  > = $Osdk.Instance<ArchiveRetrieval, OPTIONS, K>;
+    K extends keyof Isco2422CrosswalkEdge.Props = keyof Isco2422CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2422CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArchiveRetrieval.Props = keyof ArchiveRetrieval.Props,
+    K extends keyof Isco2422CrosswalkEdge.Props = keyof Isco2422CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ArchiveRetrieval extends $ObjectTypeDefinition {
+export interface Isco2422CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ArchiveRetrieval';
-  primaryKeyApiName: 'retrievalId';
+  apiName: 'Isco2422CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ArchiveRetrieval.ObjectSet;
-    props: ArchiveRetrieval.Props;
-    linksType: ArchiveRetrieval.Links;
-    strictProps: ArchiveRetrieval.StrictProps;
-    requiredProps: 'retrievalId';
-    apiName: 'ArchiveRetrieval';
-    description: 'A record of a robot-performed archive retrieval operation for locating and extracting stored documents.';
-    displayName: 'Archive Retrieval';
+    objectSet: Isco2422CrosswalkEdge.ObjectSet;
+    props: Isco2422CrosswalkEdge.Props;
+    linksType: Isco2422CrosswalkEdge.Links;
+    strictProps: Isco2422CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2422CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2422 concepts to external registries.';
+    displayName: 'ISCO-2422 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface ArchiveRetrieval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      retrievedDocuments: $ObjectMetadata.Link<PolicyDocument, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2422ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'retrievalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ArchiveRetrieval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalDurationMs'
+       *   display name: 'MappingRelation'
        */
-      retrievalDurationMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalId'
+       *   display name: 'OntologyVerificationState'
        */
-      retrievalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedDocumentIds'
+       *   display name: 'RepositoryAnchorId'
        */
-      retrievedDocumentIds: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetArchive'
+       *   display name: 'TargetSchemeCode'
        */
-      targetArchive: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ArchiveRetrieval extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ArchiveRetrieval';
+    rid: 'ri.Isco2422CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'retrievalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ArchiveRetrieval = {
+export const Isco2422CrosswalkEdge = {
   type: 'object',
-  apiName: 'ArchiveRetrieval',
+  apiName: 'Isco2422CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'retrievalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ArchiveRetrieval',
+    rid: 'ri.Isco2422CrosswalkEdge',
   },
-} satisfies ArchiveRetrieval & { internalDoNotUseMetadata: { rid: string } } as ArchiveRetrieval;
+} satisfies Isco2422CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2422CrosswalkEdge;

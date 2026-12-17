@@ -1,5 +1,3 @@
-export { authorizePracticeActor } from './actions/authorizePracticeActor.js';
-export { filePolicyDocument } from './actions/filePolicyDocument.js';
-export { proposeGovernorReview } from './actions/proposeGovernorReview.js';
-export { recordDisclosureEvent } from './actions/recordDisclosureEvent.js';
-export { retrieveArchiveDocument } from './actions/retrieveArchiveDocument.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
